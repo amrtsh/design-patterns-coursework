@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='vacations'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-calendar-check"></i> Відпустки та відрядження</h2>
+                    <div>
+                        <a href="/vacations/pending" class="btn btn-warning">
+                            <i class="bi bi-hourglass-split"></i> Очікують розгляду
+                        </a>
+                        <a href="/vacations/new" class="btn btn-primary">
+                            <i class="bi bi-calendar-plus"></i> Нова заявка
+                        </a>
+                    </div>
+                </div>
+                
+                <div th:replace="~{fragments/layout :: messages}"></div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Співробітник</th>
+                                    <th>Тип</th>
+                                    <th>Дати</th>
+                                    <th>Днів</th>
+                                    <th>Статус</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="vac : ${vacations}">
+                                    <td th:text="${vac.employee?.fullName}"></td>
+                                    <td th:text="${vac.type.displayName}"></td>
+                                    <td th:text="${vac.startDate} + ' - ' + ${vac.endDate}"></td>
+                                    <td th:text="${vac.daysCount}"></td>
+                                    <td>
+                                        <span class="badge" 
+                                              th:classappend="${vac.status.name() == 'APPROVED'} ? 'bg-success' : 
+                                                             (${vac.status.name() == 'PENDING'} ? 'bg-warning' : 
+                                                             (${vac.status.name() == 'REJECTED'} ? 'bg-danger' : 'bg-secondary'))"
+                                              th:text="${vac.status.displayName}">
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/vacations/delete/{id}(id=${vac.id})}" 
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('Ви впевнені?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(vacations)}">
+                                    <td colspan="6" class="text-center text-muted">
+                                        Заявок не знайдено
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

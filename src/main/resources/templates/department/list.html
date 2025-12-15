@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='departments'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-building"></i> Відділи</h2>
+                    <a href="/departments/new" class="btn btn-primary">
+                        <i class="bi bi-building-add"></i> Додати
+                    </a>
+                </div>
+                
+                <div th:replace="~{fragments/layout :: messages}"></div>
+                
+                <div class="row">
+                    <div class="col-md-4" th:each="dept : ${departments}">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0" th:text="${dept.name}"></h5>
+                            </div>
+                            <div class="card-body">
+                                <p th:text="${dept.description ?: 'Без опису'}"></p>
+                            </div>
+                            <div class="card-footer">
+                                <a th:href="@{/departments/view/{id}(id=${dept.id})}" 
+                                   class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Перегляд
+                                </a>
+                                <a th:href="@{/departments/edit/{id}(id=${dept.id})}" 
+                                   class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Редагувати
+                                </a>
+                                <a th:href="@{/departments/delete/{id}(id=${dept.id})}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Ви впевнені?')">
+                                    <i class="bi bi-trash"></i> Видалити
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${#lists.isEmpty(departments)}" class="col-12">
+                        <div class="alert alert-info">
+                            Відділів не знайдено. <a href="/departments/new">Створіть перший</a>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

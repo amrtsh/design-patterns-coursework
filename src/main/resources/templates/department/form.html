@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='departments'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <h2>
+                    <i class="bi bi-building-add"></i> 
+                    <span th:text="${department.id != null} ? 'Редагування відділу' : 'Новий відділ'"></span>
+                </h2>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <form th:action="@{/departments/save}" method="post" th:object="${department}">
+                            <input type="hidden" th:field="*{id}">
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Назва відділу *</label>
+                                <input type="text" class="form-control" th:field="*{name}" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Опис</label>
+                                <textarea class="form-control" rows="3" th:field="*{description}"></textarea>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg"></i> Зберегти
+                                </button>
+                                <a href="/departments" class="btn btn-secondary">
+                                    <i class="bi bi-x-lg"></i> Скасувати
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

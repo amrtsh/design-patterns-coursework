@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='employees'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-person"></i> Картка співробітника</h2>
+                    <div>
+                        <a th:href="@{/employees/edit/{id}(id=${employee.id})}" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Редагувати
+                        </a>
+                        <a href="/employees" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Назад
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4 th:text="${employee.fullName}"></h4>
+                                <p class="text-muted" th:text="${employee.position}"></p>
+                                
+                                <hr>
+                                
+                                <dl class="row">
+                                    <dt class="col-sm-4">Email:</dt>
+                                    <dd class="col-sm-8" th:text="${employee.email}"></dd>
+                                    
+                                    <dt class="col-sm-4">Телефон:</dt>
+                                    <dd class="col-sm-8" th:text="${employee.phone ?: 'Не вказано'}"></dd>
+                                    
+                                    <dt class="col-sm-4">Відділ:</dt>
+                                    <dd class="col-sm-8" th:text="${employee.department?.name ?: 'Не вказано'}"></dd>
+                                    
+                                    <dt class="col-sm-4">Зарплата:</dt>
+                                    <dd class="col-sm-8" th:text="${employee.salary != null ? #numbers.formatDecimal(employee.salary, 0, 'COMMA', 2, 'POINT') + ' грн' : 'Не вказано'}"></dd>
+                                </dl>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <dl class="row">
+                                    <dt class="col-sm-5">Дата прийому:</dt>
+                                    <dd class="col-sm-7" th:text="${employee.hireDate ?: 'Не вказано'}"></dd>
+                                    
+                                    <dt class="col-sm-5">Дата народження:</dt>
+                                    <dd class="col-sm-7" th:text="${employee.birthDate ?: 'Не вказано'}"></dd>
+                                    
+                                    <dt class="col-sm-5">Статус:</dt>
+                                    <dd class="col-sm-7">
+                                        <span class="badge" 
+                                              th:classappend="${employee.status.name() == 'ACTIVE'} ? 'bg-success' : 'bg-secondary'"
+                                              th:text="${employee.status.displayName}">
+                                        </span>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='attendance'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-clock-history"></i> Облік робочого часу</h2>
+                    <a href="/attendance/new" class="btn btn-primary">
+                        <i class="bi bi-plus-lg"></i> Додати запис
+                    </a>
+                </div>
+                
+                <div th:replace="~{fragments/layout :: messages}"></div>
+                
+                <!-- Дата -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form class="row g-3 align-items-center">
+                            <div class="col-auto">
+                                <label class="form-label">Дата:</label>
+                            </div>
+                            <div class="col-auto">
+                                <input type="date" class="form-control" th:value="${date}" 
+                                       onchange="window.location.href='/attendance/date/' + this.value">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Quick Check-in/out -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="bi bi-lightning"></i> Швидка відмітка
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <form th:action="@{/attendance/checkin}" method="post" class="d-flex gap-2">
+                                    <select name="employeeId" class="form-select" required>
+                                        <option value="">-- Співробітник --</option>
+                                        <option th:each="emp : ${employees}" 
+                                                th:value="${emp.id}" 
+                                                th:text="${emp.fullName}">
+                                        </option>
+                                    </select>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="bi bi-box-arrow-in-right"></i> Check-in
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="col-md-6">
+                                <form th:action="@{/attendance/checkout}" method="post" class="d-flex gap-2">
+                                    <select name="employeeId" class="form-select" required>
+                                        <option value="">-- Співробітник --</option>
+                                        <option th:each="emp : ${employees}" 
+                                                th:value="${emp.id}" 
+                                                th:text="${emp.fullName}">
+                                        </option>
+                                    </select>
+                                    <button type="submit" class="btn btn-danger">
+                                        <i class="bi bi-box-arrow-right"></i> Check-out
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Таблиця відвідуваності -->
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Співробітник</th>
+                                    <th>Дата</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Годин</th>
+                                    <th>Статус</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="att : ${attendances}">
+                                    <td th:text="${att.employee?.fullName}"></td>
+                                    <td th:text="${att.date}"></td>
+                                    <td th:text="${att.checkIn}"></td>
+                                    <td th:text="${att.checkOut ?: '-'}"></td>
+                                    <td th:text="${#numbers.formatDecimal(att.workedHours, 1, 1)}"></td>
+                                    <td>
+                                        <span class="badge" 
+                                              th:classappend="${att.status.name() == 'PRESENT'} ? 'bg-success' : 
+                                                             (${att.status.name() == 'LATE'} ? 'bg-warning' : 'bg-secondary')"
+                                              th:text="${att.status.displayName}">
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/attendance/delete/{id}(id=${att.id})}" 
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('Видалити?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(attendances)}">
+                                    <td colspan="7" class="text-center text-muted">
+                                        Записів за цю дату немає
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

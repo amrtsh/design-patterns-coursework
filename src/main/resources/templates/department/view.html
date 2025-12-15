@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='departments'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-building"></i> <span th:text="${department.name}"></span></h2>
+                    <a href="/departments" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Назад
+                    </a>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <p th:text="${department.description ?: 'Без опису'}"></p>
+                    </div>
+                </div>
+                
+                <h4>Співробітники відділу</h4>
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ПІБ</th>
+                            <th>Посада</th>
+                            <th>Email</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="emp : ${employees}">
+                            <td th:text="${emp.fullName}"></td>
+                            <td th:text="${emp.position}"></td>
+                            <td th:text="${emp.email}"></td>
+                            <td>
+                                <span class="badge bg-success" th:text="${emp.status.displayName}"></span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(employees)}">
+                            <td colspan="4" class="text-center text-muted">
+                                У відділі немає співробітників
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='attendance'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <h2><i class="bi bi-clock"></i> Новий запис відвідуваності</h2>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <form th:action="@{/attendance/save}" method="post" th:object="${attendance}">
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Співробітник *</label>
+                                <select class="form-select" name="employeeId" required>
+                                    <option value="">-- Виберіть --</option>
+                                    <option th:each="emp : ${employees}" 
+                                            th:value="${emp.id}" 
+                                            th:text="${emp.fullName}">
+                                    </option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Дата *</label>
+                                <input type="date" class="form-control" th:field="*{date}" required>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Час приходу</label>
+                                    <input type="time" class="form-control" th:field="*{checkIn}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Час виходу</label>
+                                    <input type="time" class="form-control" th:field="*{checkOut}">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Статус</label>
+                                <select class="form-select" th:field="*{status}">
+                                    <option th:each="st : ${statuses}" 
+                                            th:value="${st}" 
+                                            th:text="${st.displayName}">
+                                    </option>
+                                </select>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg"></i> Зберегти
+                                </button>
+                                <a href="/attendance" class="btn btn-secondary">
+                                    <i class="bi bi-x-lg"></i> Скасувати
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

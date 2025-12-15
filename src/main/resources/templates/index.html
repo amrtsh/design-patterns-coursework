@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 p-0" th:with="currentPage='home'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-10 content">
+                <h2 class="mb-4">
+                    <i class="bi bi-speedometer2"></i> Дашборд
+                </h2>
+                
+                <div th:replace="~{fragments/layout :: messages}"></div>
+                
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card card-stats bg-primary text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-people"></i> Співробітники
+                                </h5>
+                                <h2 th:text="${employeeCount}">0</h2>
+                            </div>
+                            <div class="card-footer">
+                                <a href="/employees" class="text-white">Переглянути →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="card card-stats bg-success text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-building"></i> Відділи
+                                </h5>
+                                <h2 th:text="${departmentCount}">0</h2>
+                            </div>
+                            <div class="card-footer">
+                                <a href="/departments" class="text-white">Переглянути →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="card card-stats bg-warning text-dark">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-hourglass-split"></i> Очікують
+                                </h5>
+                                <h2 th:text="${pendingVacations}">0</h2>
+                                <small>заявок на відпустку</small>
+                            </div>
+                            <div class="card-footer">
+                                <a href="/vacations/pending" class="text-dark">Розглянути →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="card card-stats bg-info text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-currency-dollar"></i> Зарплата
+                                </h5>
+                                <h2 th:text="${#numbers.formatDecimal(totalSalary, 0, 'COMMA', 0, 'POINT')} + ' грн'">0</h2>
+                                <small>загальний фонд</small>
+                            </div>
+                            <div class="card-footer">
+                                <a href="/reports/salary-expenses" class="text-white">Звіт →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="bi bi-lightning-charge"></i> Швидкі дії
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="/employees/new" class="btn btn-outline-primary">
+                                        <i class="bi bi-person-plus"></i> Додати співробітника
+                                    </a>
+                                    <a href="/departments/new" class="btn btn-outline-success">
+                                        <i class="bi bi-building-add"></i> Створити відділ
+                                    </a>
+                                    <a href="/vacations/new" class="btn btn-outline-warning">
+                                        <i class="bi bi-calendar-plus"></i> Нова заявка на відпустку
+                                    </a>
+                                    <a href="/attendance" class="btn btn-outline-info">
+                                        <i class="bi bi-clock"></i> Облік робочого часу
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="bi bi-file-earmark-bar-graph"></i> Звіти
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="/reports/employees-by-department" class="btn btn-outline-secondary">
+                                        <i class="bi bi-pie-chart"></i> Співробітники по відділах
+                                    </a>
+                                    <a href="/reports/salary-expenses" class="btn btn-outline-secondary">
+                                        <i class="bi bi-cash-stack"></i> Витрати на зарплату
+                                    </a>
+                                    <a href="/reports/vacation-statistics" class="btn btn-outline-secondary">
+                                        <i class="bi bi-graph-up"></i> Аналітика відпусток
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

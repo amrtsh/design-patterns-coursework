@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 p-0" th:with="currentPage='employees'">
+                <div th:replace="~{fragments/layout :: sidebar}"></div>
+            </div>
+            
+            <div class="col-md-10 content">
+                <h2>
+                    <i class="bi bi-person-plus"></i> 
+                    <span th:text="${employee.id != null} ? 'Редагування співробітника' : 'Новий співробітник'"></span>
+                </h2>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <form th:action="@{/employees/save}" method="post" th:object="${employee}">
+                            <input type="hidden" th:field="*{id}">
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Прізвище *</label>
+                                    <input type="text" class="form-control" th:field="*{lastName}" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Ім'я *</label>
+                                    <input type="text" class="form-control" th:field="*{firstName}" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">По батькові</label>
+                                    <input type="text" class="form-control" th:field="*{middleName}">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" class="form-control" th:field="*{email}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Телефон</label>
+                                    <input type="tel" class="form-control" th:field="*{phone}">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Посада *</label>
+                                    <input type="text" class="form-control" th:field="*{position}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Відділ</label>
+                                    <select class="form-select" name="departmentId">
+                                        <option value="">-- Виберіть відділ --</option>
+                                        <option th:each="dept : ${departments}" 
+                                                th:value="${dept.id}" 
+                                                th:text="${dept.name}"
+                                                th:selected="${employee.department != null && employee.department.id == dept.id}">
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Зарплата (грн)</label>
+                                    <input type="number" step="0.01" class="form-control" th:field="*{salary}">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Дата прийому</label>
+                                    <input type="date" class="form-control" th:field="*{hireDate}">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Дата народження</label>
+                                    <input type="date" class="form-control" th:field="*{birthDate}">
+                                </div>
+                            </div>
+                            
+                            <div class="row" th:if="${employee.id != null}">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Статус</label>
+                                    <select class="form-select" th:field="*{status}">
+                                        <option th:each="status : ${statuses}" 
+                                                th:value="${status}" 
+                                                th:text="${status.displayName}">
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg"></i> Зберегти
+                                </button>
+                                <a href="/employees" class="btn btn-secondary">
+                                    <i class="bi bi-x-lg"></i> Скасувати
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
